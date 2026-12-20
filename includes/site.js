@@ -69,6 +69,20 @@
       onScroll();
     }
 
+    // Кнопка «догори» — правий нижній кут, повертає на початок (hero). На всіх сторінках.
+    var toTop = document.createElement('button');
+    toTop.type = 'button';
+    toTop.className = 'to-top';
+    toTop.setAttribute('aria-label', 'Повернутися на початок сторінки');
+    toTop.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(toTop);
+    var toggleToTop = function() { toTop.classList.toggle('visible', window.scrollY > 300); };
+    window.addEventListener('scroll', toggleToTop, { passive: true });
+    toggleToTop();
+    toTop.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     // Мобільне меню
     var burger = document.getElementById('burger');
     var mobileMenu = document.getElementById('mobileMenu');
@@ -172,6 +186,8 @@
   function applyConfig(cfg) {
     var phoneSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
     var tgSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>';
+    var viberSvg = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.2c-5.6 0-10.2 3.9-10.2 8.7 0 2.8 1.5 5.3 3.9 6.9v4.1c0 .5.5.7.9.4l4-2.6c.5.1 1 .1 1.4.1 5.6 0 10.2-3.9 10.2-8.9S17.6 1.2 12 1.2z"/><path fill="#fff" d="M9.1 6.7c.3-.2.6-.1.8.1l1 1.3c.2.2.2.5 0 .7l-.4.4c-.1.2-.2.3 0 .5.4.7 1 1.3 1.7 1.7.2.1.4.1.5 0l.4-.4c.2-.2.5-.2.7 0l1.3 1c.2.2.3.5.1.8l-.5.6c-.4.4-.9.6-1.4.5-1.8-.5-3.4-2.1-3.9-3.9-.2-.5 0-1.1.4-1.5l.3-.3z"/></svg>';
+    var waSvg = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.9a10.1 10.1 0 0 0-8.7 15.2L1.9 22.1l5.1-1.3A10.1 10.1 0 1 0 12 1.9zm0 1.8a8.3 8.3 0 1 1-4.3 15.4l-.3-.2-3 .8.8-2.9-.2-.3A8.3 8.3 0 0 1 12 3.7z"/><path fill="currentColor" d="M9.3 7.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s1 2.5 1.1 2.7c.2.2 1.9 2.9 4.6 3.9 2.2.8 2.6.6 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1-.6-.6-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.5l-.6-1.5z"/></svg>';
 
     // ===== ТЕЛЕФОНИ (hero, index.html) =====
     var hp = document.querySelector('[data-config="hero-phones"]');
@@ -183,6 +199,12 @@
       }).join('');
       if (cfg.telegram) {
         heroHtml += '<a href="' + cfg.telegram.url + '" target="_blank" class="btn-telegram" data-config="hero-telegram">' + tgSvg + ' ' + cfg.telegram.label + '</a>';
+      }
+      if (cfg.viber && cfg.viber.url) {
+        heroHtml += '<a href="' + cfg.viber.url + '" class="btn-viber" data-config="hero-viber">' + viberSvg + ' ' + (cfg.viber.label || 'Viber') + '</a>';
+      }
+      if (cfg.whatsapp && cfg.whatsapp.url) {
+        heroHtml += '<a href="' + cfg.whatsapp.url + '" target="_blank" rel="noopener" class="btn-whatsapp" data-config="hero-whatsapp">' + waSvg + ' ' + (cfg.whatsapp.label || 'WhatsApp') + '</a>';
       }
       hp.innerHTML = heroHtml;
     }
@@ -330,71 +352,70 @@
       }).join('');
       attachSound(pc, '.pricing-row');
     }
+
+    // ===== КАЛЬКУЛЯТОР ЦІН У HERO (index.html) =====
+    initPriceCalc(cfg);
   }
 
-  /* ---------- 3b. МЕТА-ОПИСИ ----------
-     Мета-теги (description/og/twitter) більше НЕ містять цін — вони статичні
-     і «вічні». Ціни живуть лише у таблиці цін (config.json) та у видимому
-     контенті, тому зміна ціни не потребує правок HTML і не розсинхронізується. */
-  function updateMetaPrices(cfg) { /* вимкнено — цін у мета-тегах більше немає */ }
-  function _unusedUpdateMetaPrices(cfg) {
-    var rows = (cfg && cfg.pricing) || [];
-    var pick = function(re) {
-      for (var i = 0; i < rows.length; i++) if (re.test(rows[i].format)) return rows[i];
-      return null;
-    };
+  /* Калькулятор: ціна за годину × (години + хвилини), час округлюється до 10 хв,
+     мінімальне замовлення 1 година. Ціни й формати беруться з config.json. */
+  function initPriceCalc(cfg) {
+    var sel = document.getElementById('calcFormat');
+    var hoursEl = document.getElementById('calcHours');
+    var minsEl = document.getElementById('calcMinutes');
+    var totalEl = document.getElementById('calcTotal');
+    var breakdownEl = document.getElementById('calcBreakdown');
+    var noteEl = document.getElementById('calcNote');
+    if (!sel || !hoursEl || !minsEl || !totalEl || !breakdownEl) return;
 
-    // Рядок конфіга, що відповідає формату цієї сторінки (data-format на <body>)
-    var pageFormat = (document.body && document.body.getAttribute('data-format')) || '';
-    var fmtRe = {
-      vhs: /vhs/i, hi8: /hi8|video8|digital8/i, minidv: /minidv/i,
-      audio: /аудіо касети/i, bobina: /бобін/i, betacam: /betacam/i,
-      minidisc: /minidisc/i, photo: /сканування|фото/i
-    };
-    var own = pageFormat && fmtRe[pageFormat] ? pick(fmtRe[pageFormat]) : null;
-
-    var vhsRow   = pick(/vhs/i) || rows[0];
-    var photoRow = pick(/сканування|фото/i);
-
-    // Ціна для одиниці "год": спочатку рядок формату сторінки, інакше — ціна VHS
-    var priceFor = function(unit) {
-      if (own && own.unit && own.unit.indexOf(unit) !== -1) return String(own.price);
-      if (unit === 'кадр') return photoRow ? String(photoRow.price) : null;
-      return vhsRow ? String(vhsRow.price) : '240';
-    };
-
-    var priceRe = /(\d[\d\s]*)\s*(₴|грн)\s*\/\s*(год|кадр|шт)/g;
-    var repl = function(m, num, cur, unit) {
-      if (unit === 'шт') return m; // диски/штуки — не з таблиці цін касет
-      var p = priceFor(unit);
-      return p ? p + ' ' + cur + '/' + unit : m;
-    };
-
-    ['meta[name="description"]',
-     'meta[property="og:description"]',
-     'meta[name="twitter:description"]'
-    ].forEach(function(sel) {
-      document.querySelectorAll(sel).forEach(function(m) {
-        if (priceRe.test(m.content)) {
-          priceRe.lastIndex = 0; // глобальний регекс — скидаємо індекс перед кожним рядком
-          m.setAttribute('content', m.content.replace(priceRe, repl));
-        }
-      });
+    var hourly = (cfg.pricing || []).filter(function(r) {
+      return r.unit && r.unit.indexOf('год') !== -1 && parseFloat(r.price) > 0;
     });
-
-    // JSON-LD: offers.price = ціна формату цієї сторінки (або ціна за годину)
-    var ownUnitPrice = own ? String(own.price) : (vhsRow ? String(vhsRow.price) : null);
-    if (ownUnitPrice) {
-      document.querySelectorAll('script[type="application/ld+json"]').forEach(function(s) {
-        try {
-          var obj = JSON.parse(s.textContent);
-          if (obj && obj.offers && obj.offers.price !== undefined) {
-            obj.offers.price = ownUnitPrice;
-            s.textContent = JSON.stringify(obj, null, 2);
-          }
-        } catch (e) { /* пошкоджений JSON-LD — пропускаємо */ }
-      });
+    if (hourly.length) {
+      sel.innerHTML = hourly.map(function(r) {
+        return '<option value="' + parseFloat(r.price) + '">' + r.format + '</option>';
+      }).join('');
     }
+
+    // Примітка під калькулятором: час округлення + дата актуальності цін (як у розділі «Прозора вартість»)
+    if (noteEl) {
+      var today;
+      try {
+        today = new Date().toLocaleDateString('uk-UA');
+      } catch (e) {
+        var d = new Date();
+        today = ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear();
+      }
+      // друга частина — з нового рядка
+      noteEl.innerHTML = 'Час округлюється до 10 хвилин, мінімальне замовлення 1 година.<br>Ціни актуальні на ' + today + '.';
+    }
+
+    var groupThousands = function(n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    };
+
+    var update = function() {
+      var h = parseInt(hoursEl.value, 10);
+      if (isNaN(h) || h < 0) h = 0;
+      var m = parseInt(minsEl.value, 10);
+      if (isNaN(m) || m < 0) m = 0;
+      if (m > 59) m = 59;
+      m = Math.round(m / 10) * 10;   // округлення до 10 хвилин
+      if (m >= 60) { h += 1; m = 0; }
+      if (h + m / 60 < 1) { h = 1; m = 0; }   // мінімальне замовлення 1 година
+
+      var price = parseFloat(sel.value) || 0;
+      var total = Math.round(price * (h + m / 60));
+      totalEl.textContent = groupThousands(total) + ' ₴';
+      breakdownEl.textContent = 'Рахуємо ' + h + ' год ' + m + ' хв';
+    };
+
+    ['input', 'change'].forEach(function(ev) {
+      hoursEl.addEventListener(ev, update);
+      minsEl.addEventListener(ev, update);
+      sel.addEventListener(ev, update);
+    });
+    update();
   }
 
   /* ---------- ЗАПУСК ---------- */
@@ -416,7 +437,7 @@
       });
 
     Promise.all([includesReady, configReady])
-      .then(function(results) { applyConfig(results[1]); updateMetaPrices(results[1]); })
+      .then(function(results) { applyConfig(results[1]); })
       .catch(function(err) {
         console.error('Помилка завантаження config.json — дані на сторінці не оновлено. Перевірте синтаксис JSON:', err);
       });

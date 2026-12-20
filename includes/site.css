@@ -179,12 +179,38 @@ footer { border-top: 1px solid var(--border); padding: 40px 24px 24px; }
 .footer-social a svg { transition: transform 0.3s; }
 .footer-social a:hover svg { transform: scale(1.1); }
 
+/* ===== КНОПКА «ДОГОРИ» (правий нижній кут → hero) ===== */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-card, #fff); border: 1.5px solid var(--border-card, rgba(26,21,23,0.08));
+  color: var(--text-secondary, #5C5558); cursor: pointer;
+  box-shadow: 0 6px 20px rgba(26,21,23,0.12);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .25s, visibility .25s, transform .25s, color .2s, border-color .2s;
+  z-index: 90;
+}
+.to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.to-top:hover { border-color: var(--accent, #c62626); color: var(--accent, #c62626); }
+.to-top:active { transform: scale(0.94); }
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: opacity .2s, visibility .2s; }
+}
+
 /* ===== RESPONSIVE (шапка/підвал) ===== */
+/* Пункти меню довші — на вузьких екранах трохи стискаємо їх, щоб не налазили на логотип */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .nav-links { gap: 2px; }
+  .nav-links a { font-size: 0.82rem; padding: 8px 9px; }
+  .nav-cta { padding: 9px 16px !important; }
+}
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .burger { display: flex; }
 }
 @media (max-width: 480px) {
+  .to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
   .footer-inner {
     display: grid; grid-template-columns: 1fr 1fr;
     gap: 24px 20px;

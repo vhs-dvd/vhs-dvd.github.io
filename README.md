@@ -60,7 +60,8 @@
 | Ціни | **тільки `config.json`** |
 | Телефони, Telegram, графік, адреса, соцмережі | **тільки `config.json`** |
 | Текст або дизайн якоїсь сторінки | цей `.html` файл |
-| Шапка / підвал / спільні стилі / скрипт | `includes/header.html`, `includes/footer.html`, `includes/site.css`, `includes/site.js` |
+| Шапка / підвал / спільні стилі / скрипт | `includes/header.html`, `includes/footer.html`, `includes/site.css`, `includes/price-pages.css`, `includes/site.js` |
+| Стилі сторінок цін і типів касет | `includes/price-pages.css` (один файл для всіх `ocyfrovka-*.html` та `skanuvannia-foto-ta-slaidiv.html`) |
 | Зображення | файл у `images/` |
 
 Структура папки для хостингу:
@@ -71,8 +72,9 @@ index.html
 ocyfrovka-*.html  (сторінки типів касет)
 ocyfrovka-video-kyiv.html
 skanuvannia-foto-ta-slaidiv.html
+privacy.html
 otsyfrovka-video-kyiv/index.html
-includes/   (header.html, footer.html, site.css, site.js)
+includes/   (header.html, footer.html, site.css, price-pages.css, site.js)
 images/
 favicon.ico, favicon-*.png, apple-touch-icon.png, android-chrome-*.png
 site.webmanifest, robots.txt, sitemap.xml
