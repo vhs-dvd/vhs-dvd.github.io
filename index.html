@@ -221,7 +221,7 @@
     .hero h1 {
       font-family: 'Unbounded', var(--font-display);
       /* розмір підібраний так, щоб жоден із трьох заданих рядків не переносився */
-      font-size: clamp(1.45rem, 4vw, 2.8rem);
+      font-size: clamp(1.6rem, 4.4vw, 3.15rem);
       font-weight: 800; line-height: 1.08;
       margin-bottom: 20px; letter-spacing: -0.02em;
     }
@@ -268,6 +268,24 @@
       font-size: 1.8rem; font-weight: 800; line-height: 1.1; color: #2B5B84;
     }
     .calc-total span { font-size: 0.78rem; color: var(--text-muted); }
+    .calc-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    /* Плашка знижки — синя, як виділення тексту */
+    .calc-total .calc-discount {
+      display: inline-block;
+      background: #2B5B84; color: #fff;
+      padding: 2px 8px; border-radius: 4px;
+      font-weight: 600; letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .calc-old {
+      font-family: 'Unbounded', var(--font-display);
+      font-size: 1.05rem; font-weight: 700; line-height: 1.1;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: rgba(58,58,58,0.5);
+    }
+    .calc-old[hidden] { display: none; }
     .calc-note {
       margin-top: 10px; font-size: 0.72rem; line-height: 1.55; color: var(--text-muted);
     }
@@ -309,9 +327,19 @@
     .trust-item strong {
       font-family: 'Unbounded', var(--font-display);
       font-size: 1.05rem; font-weight: 800; line-height: 1.25;
-      letter-spacing: -0.01em; color: var(--text);
+      letter-spacing: -0.01em; color: #A32020;
+      /* Градієнт на весь заголовок переваги — у фірмовому червоному */
+      background-image: linear-gradient(135deg, #7A2530 0%, #C62626 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .trust-item span { font-size: 0.76rem; line-height: 1.4; }
+    .trust-item span { font-size: 0.76rem; line-height: 1.4; color: #575B5E; }
+    /* «Без передоплати» — в один рядок на будь-якому екрані */
+    .trust-item:nth-child(4) strong {
+      white-space: nowrap;
+      letter-spacing: -0.035em;
+    }
 
     /* Hero video embed */
     .hero-visual {
@@ -351,8 +379,8 @@
       display: inline;
       font-weight: 600;
       font-size: 1.15em;
-      background: #FFE600;
-      color: #333;
+      background: #3E7FA6;
+      color: #FFFFFF;
       padding: 1px 4px;
       border-radius: 3px;
       -webkit-box-decoration-break: clone;
@@ -765,10 +793,21 @@
     }
     .contact-map h3 { font-family: 'Unbounded', var(--font-display); font-size: 1rem; font-weight: 600; margin-bottom: 20px; color: var(--text); }
     .map-wrapper {
-      border-radius: var(--radius-lg); overflow: hidden;
-      border: 1px solid var(--border-card);
+      position: relative; height: 400px;
+      border-radius: 18px; overflow: hidden;
+      background: #EDF1F4;
+      box-shadow: 0 10px 30px rgba(43,91,132,0.14), 0 1px 0 rgba(255,255,255,0.8) inset;
     }
-    .map-wrapper iframe { display: block; width: 100%; }
+    .map-wrapper::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(43,91,132,0.10);
+    }
+    /* Ховаємо темну шапку Google My Maps — лишається лише сама мапа з мітками */
+    .map-wrapper iframe {
+      display: block; position: absolute; left: 0; top: -72px;
+      width: 100%; height: calc(100% + 72px); border: 0;
+      filter: saturate(1.02) contrast(1.01);
+    }
     .map-info {
       margin-top: 18px; display: flex; flex-direction: column; gap: 10px;
     }
@@ -1086,7 +1125,7 @@
     }
     @media (max-width: 640px) {
       /* Мобільна версія: трохи більший заголовок, без жорстких переносів */
-      .hero h1 { font-size: clamp(1.4rem, 7.5vw, 2.3rem); }
+      .hero h1 { font-size: clamp(1.55rem, 8.3vw, 2.5rem); }
       /* Переваги: дрібніший текст і більше повітря, щоб пункти не зливались */
       .hero-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; padding: 18px 0; }
       .trust-item { padding: 0 10px; gap: 4px; }
@@ -1097,7 +1136,7 @@
       .trust-item span { font-size: 0.72rem; line-height: 1.4; text-wrap: balance; }
     }
     @media (max-width: 340px) {
-      .hero h1 { font-size: 1.35rem; }
+      .hero h1 { font-size: 1.5rem; }
     }
     @media (max-width: 480px) {
       .hero { padding: 88px 16px 48px; min-height: auto; }
@@ -1109,7 +1148,7 @@
       .pricing-row { padding: 16px 20px; }
       .pricing-extras { grid-template-columns: 1fr; }
       .retro-banner { padding: 28px 20px; text-align: center; justify-content: center; flex-direction: column; }
-      .map-wrapper iframe { height: 260px; }
+      .map-wrapper { height: 320px; }
       .cloud-inner { padding: 36px 24px; }
       .hero-image-wrapper { max-width: 300px; }
       .reviews-grid { grid-template-columns: 1fr; }
@@ -1133,6 +1172,7 @@
       transform: none;
       width: 152px;
       animation: floatVhs 3s ease-in-out infinite;
+      height: auto;
       filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
       z-index: 2;
     }
@@ -1158,6 +1198,12 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .cassette-img, .retro-vhs-img, .hero-floating-vhs { animation: none !important; }
+    }
+    @media (max-width: 360px) {
+      /* Дуже вузькі екрани: переваги в один стовпець, щоб текст не тіснився */
+      .hero-trust { grid-template-columns: 1fr; gap: 16px 0; }
+      .trust-item { border-left: none; }
+      .trust-item:nth-child(5) { grid-column: auto; }
     }
 </style>
   <link rel="stylesheet" href="includes/site.css">
@@ -1202,7 +1248,10 @@
             </label>
           </div>
           <div class="calc-total">
-            <strong id="calcTotal">240 ₴</strong>
+            <div class="calc-price">
+              <span class="calc-old" id="calcOld" hidden></span>
+              <strong id="calcTotal">240 ₴</strong>
+            </div>
             <span id="calcBreakdown">Рахуємо 1 год 0 хв</span>
           </div>
           <p class="calc-note" id="calcNote">Час округлюється до 10 хвилин, мінімальне замовлення 1 година.<br>Ціни актуальні на 20.12.2026.</p>
@@ -1506,7 +1555,7 @@
   </section>
 
   <!-- CLOUD -->
-  <section style="padding: 78px 24px 96px;">
+  <section id="cloud" style="padding: 78px 24px 96px; scroll-margin-top: 88px;">
     <div class="cloud-section">
       <div class="cloud-inner">
         <div class="cloud-price-card reveal" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;">
@@ -1514,12 +1563,12 @@
         </div>
         <div class="reveal">
           <div class="section-eyebrow">Хмарне зберігання</div>
-          <h2 class="section-title" style="margin-bottom:12px;">Ваш відеоархів завжди під рукою</h2>
+          <h2 class="section-title" style="margin-bottom:12px;">Ваш відеоархів під рукою</h2>
           <p class="section-desc"><span class="marker-yellow">Ваші записи гарантовано зберігаються 14 днів на захищеному сервері в США</span></p>
           <ul class="cloud-features">
             <li>Доступ 24/7 зі смартфона, планшета чи ПК</li>
             <li>Сервери в США</li>
-            <li>Доступ по всьому світу</li>
+            <li>Доступ зі всього світу</li>
           </ul>
           <a href="#contact" class="btn-white" style="margin-top:24px;display:inline-block;">Дізнатися більше</a>
         </div>
@@ -1664,7 +1713,12 @@
         <div class="contact-map reveal">
           <h3>Як нас знайти</h3>
           <div class="map-wrapper">
-<iframe src="https://www.google.com/maps/d/u/0/embed?mid=1mupqCI7BZRXG5nAMEYdYCwbWXBVcrHY&ehbc=2E312F&noprof=1" width="640" height="480"></iframe>
+            <iframe
+              src="https://www.google.com/maps/d/u/0/embed?mid=1mupqCI7BZRXG5nAMEYdYCwbWXBVcrHY&ehbc=2E312F&noprof=1"
+              title="Мапа: Київ, ст. м. Виставковий Центр, вул. Васильківська 55"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
           </div>
           <div class="map-info">
             <div class="map-info-item">

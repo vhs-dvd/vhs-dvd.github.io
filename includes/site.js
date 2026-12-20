@@ -358,12 +358,17 @@
   }
 
   /* Калькулятор: ціна за годину × (години + хвилини), час округлюється до 10 хв,
-     мінімальне замовлення 1 година. Ціни й формати беруться з config.json. */
+     мінімальне замовлення 1 година. Ціни й формати беруться з config.json.
+     Від 15 годин діє знижка 10%. */
+  var CALC_DISCOUNT_FROM_HOURS = 15;
+  var CALC_DISCOUNT_RATE = 0.10;
+
   function initPriceCalc(cfg) {
     var sel = document.getElementById('calcFormat');
     var hoursEl = document.getElementById('calcHours');
     var minsEl = document.getElementById('calcMinutes');
     var totalEl = document.getElementById('calcTotal');
+    var oldEl = document.getElementById('calcOld');
     var breakdownEl = document.getElementById('calcBreakdown');
     var noteEl = document.getElementById('calcNote');
     if (!sel || !hoursEl || !minsEl || !totalEl || !breakdownEl) return;
@@ -387,7 +392,8 @@
         today = ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear();
       }
       // друга частина — з нового рядка
-      noteEl.innerHTML = 'Час округлюється до 10 хвилин, мінімальне замовлення 1 година.<br>Ціни актуальні на ' + today + '.';
+      noteEl.innerHTML = 'Час округлюється до 10 хвилин, мінімальне замовлення 1 година.<br>' +
+        'Ціни актуальні на ' + today + '.';
     }
 
     var groupThousands = function(n) {
@@ -405,9 +411,27 @@
       if (h + m / 60 < 1) { h = 1; m = 0; }   // мінімальне замовлення 1 година
 
       var price = parseFloat(sel.value) || 0;
-      var total = Math.round(price * (h + m / 60));
+      var hoursTotal = h + m / 60;
+      var fullPrice = Math.round(price * hoursTotal);
+      var discount = hoursTotal >= CALC_DISCOUNT_FROM_HOURS ? Math.round(fullPrice * CALC_DISCOUNT_RATE) : 0;
+      var total = fullPrice - discount;
       totalEl.textContent = groupThousands(total) + ' ₴';
-      breakdownEl.textContent = 'Рахуємо ' + h + ' год ' + m + ' хв';
+      // Стара (повна) ціна перекреслена — показуємо лише коли діє знижка
+      if (oldEl) {
+        if (discount > 0) {
+          oldEl.textContent = groupThousands(fullPrice) + ' ₴';
+          oldEl.hidden = false;
+        } else {
+          oldEl.textContent = '';
+          oldEl.hidden = true;
+        }
+      }
+      if (discount > 0) {
+        breakdownEl.innerHTML = 'Рахуємо ' + h + ' год ' + m + ' хв · ' +
+          '<span class="calc-discount">знижка ' + Math.round(CALC_DISCOUNT_RATE * 100) + '% (−' + groupThousands(discount) + ' ₴)</span>';
+      } else {
+        breakdownEl.textContent = 'Рахуємо ' + h + ' год ' + m + ' хв';
+      }
     };
 
     ['input', 'change'].forEach(function(ev) {
