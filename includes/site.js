@@ -116,6 +116,17 @@
       }
     }
 
+    // Дата оновлення сторінки політики конфіденційності — завжди поточна
+    var prd = document.getElementById('privacyDate');
+    if (prd) {
+      try {
+        prd.textContent = new Date().toLocaleDateString('uk-UA');
+      } catch (e) {
+        var pday = new Date();
+        prd.textContent = ('0' + pday.getDate()).slice(-2) + '.' + ('0' + (pday.getMonth() + 1)).slice(-2) + '.' + pday.getFullYear();
+      }
+    }
+
     // Плавна поява блоків (в т.ч. кроки "Порядок роботи")
     var reveals = document.querySelectorAll('.reveal, .steps-grid .step');
     if (reveals.length && 'IntersectionObserver' in window) {
