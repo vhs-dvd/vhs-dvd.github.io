@@ -302,10 +302,12 @@
       display: inline-flex; align-items: center; gap: 6px; justify-content: center;
       background: var(--bg-card); border: 1.5px solid var(--border-card);
       padding: 10px 20px; border-radius: 50px;
-      text-decoration: none; color: #229ED9;
+      text-decoration: none; color: var(--text-secondary);
       font-size: 0.95rem; font-weight: 600;
       cursor: pointer; transition: all 0.2s;
     }
+    /* Іконка месенджера лишається у своєму фірмовому кольорі */
+    .btn-telegram svg { color: #229ED9; flex-shrink: 0; }
     .btn-telegram:hover { border-color: #229ED9; background: #f0fbfe; }
 
     .hero-trust {
@@ -327,12 +329,9 @@
     .trust-item strong {
       font-family: 'Unbounded', var(--font-display);
       font-size: 1.05rem; font-weight: 800; line-height: 1.25;
-      letter-spacing: -0.01em; color: #A32020;
-      /* Градієнт на весь заголовок переваги — у фірмовому червоному */
-      background-image: linear-gradient(135deg, #7A2530 0%, #C62626 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.01em;
+      /* Спокійний синій, як у цінах — без градієнта */
+      color: #2B5B84;
     }
     .trust-item span { font-size: 0.76rem; line-height: 1.4; color: #575B5E; }
     /* «Без передоплати» — в один рядок на будь-якому екрані */
@@ -343,8 +342,15 @@
 
     /* Hero video embed */
     .hero-visual {
-      position: relative; display: flex; justify-content: center; align-items: center;
+      position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 16px;
       min-height: 320px;
+    }
+    /* Логотипи брендів під головним зображенням */
+    .hero-brands { display: flex; justify-content: center; width: 100%; }
+    .hero-brands-img {
+      display: block; width: 100%; max-width: 300px; height: auto;
+      opacity: 0.85;
     }
     .hero-image-wrapper {
       position: relative; width: 100%; max-width: 420px;
@@ -713,7 +719,8 @@
     @media (max-width: 480px) { .retro-vhs-img { width: 120px; } }
 
     /* ===== FAQ ===== */
-    .faq-list { max-width: 680px; }
+    /* Список питань — на всю ширину контейнера, як блок цін вище */
+    .faq-list { max-width: 100%; }
     .faq-item { border-bottom: 1px solid var(--border); }
     /* Світло-сірий → білий: нейтральний спокійний фон для списку питань */
     .faq-grad {
@@ -1065,9 +1072,12 @@
       font-size: 0.95rem; font-weight: 600;
       cursor: pointer; transition: all 0.2s;
     }
-    .btn-viber { color: #7360F2; }
+    /* Підпис — як у кнопках телефонів, іконка — у фірмовому кольорі */
+    .btn-viber, .btn-whatsapp { color: var(--text-secondary); }
+    .btn-viber svg, .btn-whatsapp svg { flex-shrink: 0; }
+    .btn-viber svg { color: #7360F2; }
     .btn-viber:hover { border-color: #7360F2; background: #f5f3ff; }
-    .btn-whatsapp { color: #25D366; }
+    .btn-whatsapp svg { color: #25D366; }
     .btn-whatsapp:hover { border-color: #25D366; background: #f1fdf5; }
     .phone-btn {
       display: inline-flex; align-items: center; gap: 6px; justify-content: center;
@@ -1121,6 +1131,8 @@
     }
     @media (max-width: 768px) {
       section { padding: 52px 16px 64px; }
+      /* Той самий відступ, що й у розділів вище — блок стоїть рівно під FAQ */
+      .keywords-section { padding-left: 16px; padding-right: 16px; }
       .services-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
@@ -1266,6 +1278,9 @@
           <div class="hero-gradient-overlay"></div>
 <img src="images/sticker.webp" alt="Відеокасета VHS — оцифровка домашнього відеоархіву" class="hero-floating-vhs" width="152" height="160" fetchpriority="high" decoding="async">
         </div>
+        <div class="hero-brands">
+          <img src="images/brands.png" alt="Sony, Panasonic, TBC, Blackmagic Design" class="hero-brands-img" width="300" height="29" decoding="async">
+        </div>
       </div>
 
         <div class="hero-phones" data-config="hero-phones">
@@ -1295,9 +1310,9 @@
           </a>
         </div>
       <div class="hero-trust">
-        <div class="trust-item"><strong>З 2009</strong><span>року працюємо з касетами</span></div>
+        <div class="trust-item"><strong>2009</strong><span>рік заснування компанії</span></div>
         <div class="trust-item"><strong>10 000+</strong><span>клієнтів по Україні та Європі</span></div>
-        <div class="trust-item"><strong>1–4 дні</strong><span>середній термін</span></div>
+        <div class="trust-item"><strong>1–4 дні</strong><span>середній термін виконання</span></div>
         <div class="trust-item"><strong>Без передоплати</strong><span>передплату не беремо</span></div>
         <div class="trust-item"><strong>Без перерв</strong><span>на тривоги та блекаути</span></div>
       </div>
@@ -1627,7 +1642,7 @@
   <!-- SEARCH KEYWORDS -->
   <section class="keywords-section">
     <div class="container">
-      <div class="faq-list" style="margin:0 auto; max-width:680px;">
+      <div class="faq-list" style="margin:0 auto;">
         <div class="faq-item reveal">
           <button class="faq-q">Наші послуги в інших містах <span class="arr">▾</span></button>
           <div class="faq-a"><div class="faq-a-inner">
