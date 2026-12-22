@@ -662,6 +662,23 @@
     .review-card:hover {
       box-shadow: var(--shadow-hover); transform: translateY(-3px);
     }
+    /* Мобільна версія: відкритий один відгук, решта — за кнопкою */
+    .reviews-more { display: none; }
+    @media (max-width: 640px) {
+      .reviews-grid.is-collapsed .review-card:nth-child(n+2) { display: none; }
+      .reviews-more {
+        display: block; width: 100%; margin-top: 16px;
+        padding: 15px 20px;
+        font-family: inherit; font-size: 0.9rem; font-weight: 600;
+        line-height: 1.2; color: var(--text);
+        background: var(--bg-card);
+        border: 1px solid var(--border-card); border-radius: 50px;
+        box-shadow: var(--shadow-card); cursor: pointer;
+        transition: transform 0.25s, box-shadow 0.25s;
+      }
+      .reviews-more:hover { box-shadow: var(--shadow-hover); }
+      .reviews-more:active { transform: scale(0.98); }
+    }
     .review-stars {
       color: #F59E0B; font-size: 1.1rem; margin-bottom: 12px; letter-spacing: 2px;
     }
@@ -1589,7 +1606,7 @@
         <div class="section-eyebrow">Відгуки</div>
         <h2 class="section-title">Відгуки наших клієнтів</h2>
       </div>
-      <div class="reviews-grid">
+      <div class="reviews-grid is-collapsed" id="reviews-grid">
         <div class="review-card reveal">
           <div class="review-stars">★★★★★</div>
           <p class="review-text">«Оцифрували 12 касет з різних подій 2000-х років. Деякі касети були з пошкодженнями, але компанія майстерно їх привела до життя! Якість неймовірна - наче знято сьогодні. Також відсканували фото альбом. Дякую за повернення спогадів!»</p>
@@ -1623,6 +1640,7 @@
           </div>
         </div>
       </div>
+      <button class="reviews-more" type="button" aria-expanded="false" aria-controls="reviews-grid">Більше відгуків</button>
     </div>
   </section>
 
@@ -1858,6 +1876,20 @@
         if (!wasActive) item.classList.add('active');
       });
     });
+
+    // Відгуки на мобільному: спершу один, решта — за кнопкою
+    var reviewsGrid = document.getElementById('reviews-grid');
+    var reviewsMore = document.querySelector('.reviews-more');
+    if (reviewsGrid && reviewsMore) {
+      reviewsMore.addEventListener('click', () => {
+        var collapsed = reviewsGrid.classList.toggle('is-collapsed');
+        reviewsMore.setAttribute('aria-expanded', String(!collapsed));
+        reviewsMore.textContent = collapsed ? 'Більше відгуків' : 'Згорнути відгуки';
+        if (!collapsed) {
+          reviewsGrid.querySelectorAll('.review-card').forEach(card => card.classList.add('visible'));
+        }
+      });
+    }
 
 </script>
   <script src="includes/site.js" defer></script>
