@@ -412,6 +412,11 @@
       return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     };
 
+    /* Поле «Годин» стартує з 1 (мінімальне замовлення). Якщо людина починає
+       вводити хвилини, а години ще не чіпала — скидаємо 1 на 0,
+       щоб розрахунок ішов саме від хвилин. */
+    var hoursTouched = false;
+
     var update = function() {
       var h = parseInt(hoursEl.value, 10);
       if (isNaN(h) || h < 0) h = 0;
@@ -448,8 +453,14 @@
     };
 
     ['input', 'change'].forEach(function(ev) {
-      hoursEl.addEventListener(ev, update);
-      minsEl.addEventListener(ev, update);
+      hoursEl.addEventListener(ev, function() {
+        hoursTouched = true;
+        update();
+      });
+      minsEl.addEventListener(ev, function() {
+        if (!hoursTouched && hoursEl.value !== '0') hoursEl.value = '0';
+        update();
+      });
       sel.addEventListener(ev, update);
     });
     update();
