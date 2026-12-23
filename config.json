@@ -27,7 +27,7 @@
     "short": "Київ, ст. м. Виставковий Центр, вул. Васильківська 55"
   },
   "pricing": [
-    { "format": "VHS, VHS-C", "price": "240", "unit": "/год", "tag": "Топ" },
+    { "format": "VHS, VHS-C", "price": "240", "unit": "/год", "tag": "Популярний" },
     { "format": "Hi8, Video8, Digital8", "price": "240", "unit": "/год", "tag": "" },
     { "format": "MiniDV", "price": "240", "unit": "/год", "tag": "" },
     { "format": "Аудіо касети / Mini", "price": "240", "unit": "/год", "tag": "" },
