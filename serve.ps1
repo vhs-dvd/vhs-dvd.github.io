@@ -1,4 +1,4 @@
-$root = "C:\Users\Ihor\Documents\vhs-dvd"
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $port = 8765
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://127.0.0.1:$port/")

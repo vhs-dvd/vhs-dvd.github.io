@@ -87,7 +87,10 @@ site.webmanifest, robots.txt, sitemap.xml
 ## Локальний перегляд
 
 Відкривати `index.html` подвійним кліком **не можна** — браузер блокує `fetch` до
-`config.json` (режим `file://`). Запустіть міні-сервер:
+`config.json` (режим `file://`). Запустіть міні-сервер з кореня проєкту:
+
+Скрипт `serve.ps1` сам визначає папку, в якій лежить, тому шлях прописувати не потрібно.
+Запускайте його з кореня проєкту (папка з `index.html`):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File serve.ps1
