@@ -283,8 +283,6 @@
       if (sw) sw.textContent = cfg.schedule.weekdays;
       var swe = document.querySelector('[data-config="schedule-weekends"]');
       if (swe) swe.textContent = cfg.schedule.weekends;
-      var ms = document.querySelector('[data-config="map-schedule"]');
-      if (ms) ms.textContent = cfg.schedule.weekdays;
       var pw = document.querySelector('[data-config="page-schedule-weekdays"]');
       if (pw) pw.textContent = cfg.schedule.weekdays;
       var pe = document.querySelector('[data-config="page-schedule-weekends"]');
@@ -451,6 +449,22 @@
         breakdownEl.textContent = 'Рахуємо ' + h + ' год ' + m + ' хв';
       }
     };
+
+    /* При фокусі поле очищується, щоб не стирати старе число вручну.
+       Якщо людина пішла з поля, нічого не ввівши, повертаємо попереднє значення. */
+    [hoursEl, minsEl].forEach(function(el) {
+      var prev = null;
+      el.addEventListener('focus', function() {
+        prev = el.value;
+        if (el.value !== '') el.value = '';
+        update();
+      });
+      el.addEventListener('blur', function() {
+        if (el.value === '') el.value = (prev === null || prev === '') ? '0' : prev;
+        prev = null;
+        update();
+      });
+    });
 
     ['input', 'change'].forEach(function(ev) {
       hoursEl.addEventListener(ev, function() {

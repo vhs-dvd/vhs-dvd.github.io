@@ -799,10 +799,12 @@
       background: var(--bg-card); border: 1px solid var(--border-card);
       border-radius: var(--radius-xl); padding: 32px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      display: flex; flex-direction: column;
     }
     .contact-map h3 { font-family: 'Unbounded', var(--font-display); font-size: 1rem; font-weight: 600; margin-bottom: 20px; color: var(--text); }
     .map-wrapper {
-      position: relative; height: 400px;
+      /* Тягнеться на всю висоту колонки, щоб мапа була рівна з блоками ліворуч */
+      position: relative; flex: 1 1 auto; min-height: 340px; height: auto;
       border-radius: 18px; overflow: hidden;
       background: #EDF1F4;
       box-shadow: 0 10px 30px rgba(43,91,132,0.14), 0 1px 0 rgba(255,255,255,0.8) inset;
@@ -1170,7 +1172,7 @@
       .pricing-row { padding: 16px 20px; }
       .pricing-extras { grid-template-columns: 1fr; }
       .retro-banner { padding: 28px 20px; text-align: center; justify-content: center; flex-direction: column; }
-      .map-wrapper { height: 320px; }
+      .map-wrapper { height: 320px; flex: none; min-height: 0; }
       .cloud-inner { padding: 36px 24px; }
       .hero-image-wrapper { max-width: 300px; }
       .reviews-grid { grid-template-columns: 1fr; }
@@ -1715,16 +1717,6 @@
               <div class="ccard-value">Нова Пошта по Україні</div>
             </div>
             <div class="ccard">
-              <div class="ccard-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-              <div class="ccard-label">Швидкість виконання</div>
-              <div class="ccard-value">Від 1 до 4 днів</div>
-            </div>
-            <div class="ccard">
-              <div class="ccard-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-              <div class="ccard-label">Збереження</div>
-              <div class="ccard-value">Касети повертаємо</div>
-            </div>
-            <div class="ccard">
               <div class="ccard-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
               <div class="ccard-label">Безпечне розташування</div>
               <div class="ccard-value">Працюємо в укритті під час тривог</div>
@@ -1745,10 +1737,6 @@
             <div class="map-info-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span data-config="map-address">Київ, ст. м. Виставковий Центр, вул. Васильківська 55</span>
-            </div>
-            <div class="map-info-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span data-config="map-schedule">Пн–Пт: 12:00 – 18:00</span>
             </div>
           </div>
         </div>
